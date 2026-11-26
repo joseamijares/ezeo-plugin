@@ -1,0 +1,65 @@
+# Runs in the public copy (joseamijares/ezeo-plugin), where this folder is the
+# repository root. In Ezeo's own repository this file is not under the root
+# `.github/`, so it never runs there: tests/unit/repo/ezeoPlugin.test.ts is the
+# check on that side. No action is used, so there is nothing to pin.
+name: Validate plugin
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch this commit
+        run: |
+          git init -q .
+          git fetch -q --depth 1 "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" "$GITHUB_SHA"
+          git checkout -q FETCH_HEAD
+      - name: Manifests parse, agree on name and version, and every skill is complete
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const read = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
+          const fail = (m) => { console.error(`FAIL ${m}`); process.exitCode = 1; };
+          const manifests = [
+            'plugin.json',
+            '.claude-plugin/plugin.json',
+            '.cursor-plugin/plugin.json',
+            '.antigravity-plugin/plugin.json',
+            'gemini-extension.json',
+          ];
+          const others = [
+            'mcp.json',
+            '.mcp.json',
+            'mcp_config.json',
+            '.cursor-plugin/mcp.json',
+            '.claude-plugin/marketplace.json',
+            '.cursor-plugin/marketplace.json',
+            '.agents/plugins/marketplace.json',
+            '.github/plugin/marketplace.json',
+          ];
+          const version = read('plugin.json').version;
+          for (const path of manifests) {
+            const body = read(path);
+            if (body.name !== 'ezeo') fail(`${path}: name is ${body.name}`);
+            if (body.version !== version) fail(`${path}: version ${body.version}, plugin.json has ${version}`);
+          }
+          for (const path of others) {
+            const text = JSON.stringify(read(path));
+            if (/"headers"|token|secret|ezk_/i.test(text)) fail(`${path}: holds a header or a secret`);
+          }
+          const skills = fs.readdirSync('skills');
+          if (skills.length === 0) fail('skills/ is empty');
+          for (const dir of skills) {
+            const file = `skills/${dir}/SKILL.md`;
+            if (!fs.existsSync(file)) { fail(`${file} is missing`); continue; }
+            const name = /^name: (.+)$/m.exec(fs.readFileSync(file, 'utf8'))?.[1];
+            if (name !== dir) fail(`${file}: name "${name}" is not its folder`);
+          }
+          console.log(`checked ${manifests.length + others.length} manifests and ${skills.length} skills, version ${version}`);
+          NODE

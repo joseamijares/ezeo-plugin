@@ -25,20 +25,20 @@ key or token is stored in this plugin.
 
 ## Install
 
-| Agent                             | How                                                                                                                                                 | Status                                                                                                       |
-| --------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| **Claude Code**                   | `/plugin marketplace add joseamijares/ezeo-plugin`, then `/plugin install ezeo@ezeo`, then `/mcp` to sign in                                        | Plugin validated and installed with `claude plugin` 2.1.331; the connector itself is verified in Claude Code |
-| **Claude** (web, desktop, mobile) | Settings → Connectors → Add custom connector → `https://ezeo.ai/mcp`                                                                                | ✅ verified                                                                                                  |
-| **ChatGPT**                       | Settings → Connectors → Advanced settings → Developer mode → Create, URL `https://ezeo.ai/mcp` (app-directory listing: `integrations/chatgpt-app/`) | ✅ connector verified                                                                                        |
-| **OpenAI Codex**                  | `codex plugin marketplace add joseamijares/ezeo-plugin`, then install Ezeo from the Plugins directory                                               | Plugin configured from OpenAI's docs; connector verified with `codex mcp add`                                |
-| **Cursor**                        | Customize → Plugins → install Ezeo once listed, or copy this folder to `~/.cursor/plugins/local/ezeo` and reload                                    | Plugin configured from Cursor's docs; connector verified                                                     |
-| **GitHub Copilot CLI**            | `copilot plugin install joseamijares/ezeo-plugin`                                                                                                   | Configured from GitHub's docs                                                                                |
-| **VS Code (Copilot Chat)**        | Command Palette → Chat: Install Plugin from Source → `https://github.com/joseamijares/ezeo-plugin`                                                  | Configured from VS Code's docs                                                                               |
-| **Antigravity** (CLI and IDE)     | `agy plugin install https://github.com/joseamijares/ezeo-plugin`                                                                                    | Configured from Google's docs                                                                                |
-| **Gemini CLI** (enterprise)       | `gemini extensions install https://github.com/joseamijares/ezeo-plugin`, then `/mcp auth ezeo`                                                      | Configured from Google's docs                                                                                |
-| **Grok**                          | grok.com → Connectors → New connector → Custom → `https://ezeo.ai/mcp`; Grok CLI: `grok mcp add ezeo https://ezeo.ai/mcp`                           | Grok CLI verified                                                                                            |
-| **Windsurf**                      | `~/.codeium/windsurf/mcp_config.json` → `{"mcpServers":{"ezeo":{"serverUrl":"https://ezeo.ai/mcp"}}}`                                               | Configured from Windsurf's docs                                                                              |
-| **Any other MCP client**          | URL `https://ezeo.ai/mcp`, or `npx -y mcp-remote https://ezeo.ai/mcp` for a client that only runs local commands                                    |                                                                                                              |
+| Agent                             | How                                                                                                                                                 | Status                                                                                               |
+| --------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| **Claude Code**                   | `/plugin marketplace add joseamijares/ezeo-plugin`, then `/plugin install ezeo@ezeo`, then `/mcp` to sign in                                        | Verified: installed from this repo in Claude Code 2.1.326, skills and connector loaded               |
+| **Claude** (web, desktop, mobile) | Settings → Connectors → Add custom connector → `https://ezeo.ai/mcp`                                                                                | ✅ verified                                                                                          |
+| **ChatGPT**                       | Settings → Connectors → Advanced settings → Developer mode → Create, URL `https://ezeo.ai/mcp` (app-directory listing: `integrations/chatgpt-app/`) | ✅ connector verified                                                                                |
+| **OpenAI Codex**                  | `codex plugin marketplace add joseamijares/ezeo-plugin`, then `codex plugin add ezeo@ezeo`, then `codex mcp login ezeo`                             | Verified from 1.0.1: skills and connector loaded in Codex 0.162.1 and 0.172.0                        |
+| **Cursor**                        | Customize → Plugins → install Ezeo once listed, or copy this folder to `~/.cursor/plugins/local/ezeo` and reload                                    | Verified: the local plugin's connector loaded in cursor-agent 2026.10.19; not yet in the marketplace |
+| **GitHub Copilot CLI**            | `copilot plugin marketplace add joseamijares/ezeo-plugin`, then `copilot plugin install ezeo@ezeo`                                                  | Verified from 1.0.1: skills and connector loaded in Copilot CLI 1.0.116                              |
+| **VS Code (Copilot Chat)**        | Command Palette → Chat: Install Plugin from Source → `https://github.com/joseamijares/ezeo-plugin`                                                  | Configured from VS Code's docs                                                                       |
+| **Antigravity** (CLI and IDE)     | `agy plugin install https://github.com/joseamijares/ezeo-plugin`                                                                                    | Verified: installed in Antigravity 1.4.7, skills and connector loaded                                |
+| **Gemini CLI** (enterprise)       | `gemini extensions install https://github.com/joseamijares/ezeo-plugin`, then `/mcp auth ezeo`                                                      | Verified: installed in Gemini CLI 0.64.0, skills and connector listed                                |
+| **Grok**                          | grok.com → Connectors → New connector → Custom → `https://ezeo.ai/mcp`; Grok CLI: `grok mcp add ezeo https://ezeo.ai/mcp`                           | Grok CLI verified                                                                                    |
+| **Windsurf**                      | `~/.codeium/windsurf/mcp_config.json` → `{"mcpServers":{"ezeo":{"serverUrl":"https://ezeo.ai/mcp"}}}`                                               | Configured from Windsurf's docs                                                                      |
+| **Any other MCP client**          | URL `https://ezeo.ai/mcp`, or `npx -y mcp-remote https://ezeo.ai/mcp` for a client that only runs local commands                                    |                                                                                                      |
 
 Skills only, without the connector config (the connector must then be added by
 hand as above):
@@ -52,20 +52,25 @@ Or copy a skill's folder into your agent's skills folder (for Claude Code,
 
 If you already added Ezeo by hand (`claude mcp add … ezeo`, a Cursor
 `mcp.json` entry, …), remove that entry after installing the plugin so the agent
-does not see the same tools twice.
+does not see the same tools twice. Cursor hides the plugin's connector while a
+hand-added entry with the same URL exists.
+
+"Verified" means the install was run on a real machine on 2026-11-26 and the
+agent listed the skills and the connector. Signing in from each agent's own
+plugin install has not been tested in every agent.
 
 ### What each file is for
 
-| File                                      | Read by                                                                           |
-| ----------------------------------------- | --------------------------------------------------------------------------------- |
-| `plugin.json`, `mcp.json`                 | The open Agent Plugins format: Codex and ChatGPT, Cursor, GitHub Copilot, VS Code |
-| `.claude-plugin/`, `.mcp.json`            | Claude Code                                                                       |
-| `.agents/plugins/marketplace.json`        | Codex marketplaces                                                                |
-| `.github/plugin/marketplace.json`         | Copilot CLI marketplaces                                                          |
-| `.cursor-plugin/`                         | Cursor marketplaces                                                               |
-| `.antigravity-plugin/`, `mcp_config.json` | Antigravity                                                                       |
-| `gemini-extension.json`                   | Gemini CLI                                                                        |
-| `skills/`                                 | every agent above                                                                 |
+| File                                      | Read by                                                                   |
+| ----------------------------------------- | ------------------------------------------------------------------------- |
+| `plugin.json`, `mcp.json`                 | The open Agent Plugins format: Codex and ChatGPT, GitHub Copilot, VS Code |
+| `.claude-plugin/`, `.mcp.json`            | Claude Code                                                               |
+| `.agents/plugins/marketplace.json`        | Codex marketplaces                                                        |
+| `.github/plugin/marketplace.json`         | Copilot CLI marketplaces                                                  |
+| `.cursor-plugin/`                         | Cursor (its own manifest and connector file), Cursor marketplaces         |
+| `.antigravity-plugin/`, `mcp_config.json` | Antigravity                                                               |
+| `gemini-extension.json`                   | Gemini CLI                                                                |
+| `skills/`                                 | every agent above                                                         |
 
 ## The rules every skill keeps
 
@@ -90,8 +95,9 @@ MIT. See [LICENSE](LICENSE).
 ## Where this lives
 
 The source of these skills is `ezeo-skills/` in Ezeo's own repository, next to
-the connector they call (`supabase/functions/mcp/`), and
-`tests/unit/repo/ezeoSkills.test.ts` checks every tool a skill names against the
-connector's tool list. A public copy is this folder as-is. Every manifest is generated by
-`pnpm ezeo-plugin:generate` from `scripts/active/ezeo-plugin/manifests.ts`, and
-`tests/unit/repo/ezeoPlugin.test.ts` fails when one drifts.
+the connector they call, where a test checks every tool a skill names against
+the connector's tool list and every manifest against the one file they are
+generated from. The public repository,
+[joseamijares/ezeo-plugin](https://github.com/joseamijares/ezeo-plugin), is a
+copy of that folder as-is, so changes are made there and published here: open
+an issue on the public repository instead of a pull request.

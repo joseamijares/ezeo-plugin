@@ -3,17 +3,7 @@
   "mcpServers": {
     "ezeo": {
       "type": "streamable-http",
-      "url": "https://ezeo.ai/mcp",
-      "extensions": {
-        "com.openai": {
-          "auth": {
-            "type": "oauth",
-            "client": {
-              "mode": "dcr"
-            }
-          }
-        }
-      }
+      "url": "https://ezeo.ai/mcp"
     }
   }
 }
