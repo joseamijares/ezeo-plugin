@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "ezeo": {
+      "type": "http",
+      "url": "https://ezeo.ai/mcp"
+    }
+  }
+}

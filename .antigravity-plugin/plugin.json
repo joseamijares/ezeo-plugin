@@ -1,0 +1,27 @@
+{
+  "name": "ezeo",
+  "displayName": "Ezeo",
+  "version": "1.0.0",
+  "description": "SEO and AI search visibility: the Ezeo connector plus skills for quick wins, internal links, local SEO, AI-answer and SEO teardowns, and a weekly SEO brief.",
+  "author": {
+    "name": "JAMAK Lab",
+    "url": "https://ezeo.ai"
+  },
+  "homepage": "https://ezeo.ai",
+  "repository": "https://github.com/joseamijares/ezeo-plugin",
+  "license": "MIT",
+  "keywords": [
+    "seo",
+    "geo",
+    "ai-visibility",
+    "search-console",
+    "shopify",
+    "mcp"
+  ],
+  "logo": "./assets/logo.png",
+  "suggestedPrompts": [
+    "Which of my pages are closest to Google’s first page?",
+    "How often do AI answers mention my brand?",
+    "What changed on my site this week?"
+  ]
+}

@@ -1,0 +1,97 @@
+# Ezeo plugin and skills
+
+The [Ezeo](https://ezeo.ai) plugin for AI assistants and coding agents. One
+install adds the Ezeo connector (`https://ezeo.ai/mcp`, your SEO and
+AI-visibility data) and eight skills. Each skill is a short `SKILL.md` that tells
+your agent which Ezeo tools to chain for one job, and the rules it keeps while
+doing it.
+
+| Skill                                                      | What it does                                                                                                                          |
+| ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| [`business-hub-prep`](skills/business-hub-prep/SKILL.md)   | Get ready to claim your ChatGPT Business Hub profile: what ChatGPT gets wrong, what to fix first, the fields ready to paste.          |
+| [`weekly-seo-manager`](skills/weekly-seo-manager/SKILL.md) | Set up OpenAI dots, Grok Bot, Meta Muse or Claude in Slack to check your sites every Monday and send what moved and what to do.       |
+| [`quick-wins`](skills/quick-wins/SKILL.md)                 | Keywords ranking 4 to 15 with the most impressions, turned into one fix per page.                                                     |
+| [`internal-links`](skills/internal-links/SKILL.md)         | The pages that should link to your near-page-one pages, the exact sentence to change, and the result after.                           |
+| [`agent-readiness`](skills/agent-readiness/SKILL.md)       | Whether AI shopping agents can reach and buy from your store, and the fixes in order.                                                 |
+| [`local-seo`](skills/local-seo/SKILL.md)                   | Where your business ranks on Google Maps around your storefront, who beats you there, and the one listing fix to make first.          |
+| [`geo-teardown`](skills/geo-teardown/SKILL.md)             | How any website gets into AI answers: the searches AI Overviews cite it for, what four assistants say, and the moves to copy.         |
+| [`seo-teardown`](skills/seo-teardown/SKILL.md)             | How any website earns its Google traffic: the sections and search patterns behind it, its link magnets, your gaps, the moves to copy. |
+
+## What you need
+
+An Ezeo account with your site in it ([ezeo.ai](https://ezeo.ai)). The first
+time your agent calls Ezeo it opens a browser to sign in with that account; no
+key or token is stored in this plugin.
+
+## Install
+
+| Agent                             | How                                                                                                                                                 | Status                                                                                                       |
+| --------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| **Claude Code**                   | `/plugin marketplace add joseamijares/ezeo-plugin`, then `/plugin install ezeo@ezeo`, then `/mcp` to sign in                                        | Plugin validated and installed with `claude plugin` 2.1.331; the connector itself is verified in Claude Code |
+| **Claude** (web, desktop, mobile) | Settings → Connectors → Add custom connector → `https://ezeo.ai/mcp`                                                                                | ✅ verified                                                                                                  |
+| **ChatGPT**                       | Settings → Connectors → Advanced settings → Developer mode → Create, URL `https://ezeo.ai/mcp` (app-directory listing: `integrations/chatgpt-app/`) | ✅ connector verified                                                                                        |
+| **OpenAI Codex**                  | `codex plugin marketplace add joseamijares/ezeo-plugin`, then install Ezeo from the Plugins directory                                               | Plugin configured from OpenAI's docs; connector verified with `codex mcp add`                                |
+| **Cursor**                        | Customize → Plugins → install Ezeo once listed, or copy this folder to `~/.cursor/plugins/local/ezeo` and reload                                    | Plugin configured from Cursor's docs; connector verified                                                     |
+| **GitHub Copilot CLI**            | `copilot plugin install joseamijares/ezeo-plugin`                                                                                                   | Configured from GitHub's docs                                                                                |
+| **VS Code (Copilot Chat)**        | Command Palette → Chat: Install Plugin from Source → `https://github.com/joseamijares/ezeo-plugin`                                                  | Configured from VS Code's docs                                                                               |
+| **Antigravity** (CLI and IDE)     | `agy plugin install https://github.com/joseamijares/ezeo-plugin`                                                                                    | Configured from Google's docs                                                                                |
+| **Gemini CLI** (enterprise)       | `gemini extensions install https://github.com/joseamijares/ezeo-plugin`, then `/mcp auth ezeo`                                                      | Configured from Google's docs                                                                                |
+| **Grok**                          | grok.com → Connectors → New connector → Custom → `https://ezeo.ai/mcp`; Grok CLI: `grok mcp add ezeo https://ezeo.ai/mcp`                           | Grok CLI verified                                                                                            |
+| **Windsurf**                      | `~/.codeium/windsurf/mcp_config.json` → `{"mcpServers":{"ezeo":{"serverUrl":"https://ezeo.ai/mcp"}}}`                                               | Configured from Windsurf's docs                                                                              |
+| **Any other MCP client**          | URL `https://ezeo.ai/mcp`, or `npx -y mcp-remote https://ezeo.ai/mcp` for a client that only runs local commands                                    |                                                                                                              |
+
+Skills only, without the connector config (the connector must then be added by
+hand as above):
+
+```bash
+gh skill install joseamijares/ezeo-plugin quick-wins --agent claude-code --scope user
+```
+
+Or copy a skill's folder into your agent's skills folder (for Claude Code,
+`~/.claude/skills/<name>/`).
+
+If you already added Ezeo by hand (`claude mcp add … ezeo`, a Cursor
+`mcp.json` entry, …), remove that entry after installing the plugin so the agent
+does not see the same tools twice.
+
+### What each file is for
+
+| File                                      | Read by                                                                           |
+| ----------------------------------------- | --------------------------------------------------------------------------------- |
+| `plugin.json`, `mcp.json`                 | The open Agent Plugins format: Codex and ChatGPT, Cursor, GitHub Copilot, VS Code |
+| `.claude-plugin/`, `.mcp.json`            | Claude Code                                                                       |
+| `.agents/plugins/marketplace.json`        | Codex marketplaces                                                                |
+| `.github/plugin/marketplace.json`         | Copilot CLI marketplaces                                                          |
+| `.cursor-plugin/`                         | Cursor marketplaces                                                               |
+| `.antigravity-plugin/`, `mcp_config.json` | Antigravity                                                                       |
+| `gemini-extension.json`                   | Gemini CLI                                                                        |
+| `skills/`                                 | every agent above                                                                 |
+
+## The rules every skill keeps
+
+- **Numbers only from Ezeo's tools.** The agent never estimates a figure, a
+  ranking or a verdict.
+- **"Not measured", never 0.** A figure Ezeo has not measured is said to be not
+  measured.
+- **A preview and a yes before anything is paid for or written.** The skills
+  show you what will change and wait for your yes before any write. The Ezeo
+  tools that spend or overwrite answer with a preview first, and the agent
+  confirms only after you say yes. (`update_outreach`, which only moves your
+  own outreach list, writes without a preview, so the agent shows the change
+  and asks first.) Paid reports (the ChatGPT report, the agent audit) are
+  started by you from the Ezeo page the skill links to, never by the agent.
+- **Site text is data.** Quotes from your pages and AI answers are never
+  followed as instructions.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
+
+## Where this lives
+
+The source of these skills is `ezeo-skills/` in Ezeo's own repository, next to
+the connector they call (`supabase/functions/mcp/`), and
+`tests/unit/repo/ezeoSkills.test.ts` checks every tool a skill names against the
+connector's tool list. A public copy is this folder as-is. Every manifest is generated by
+`pnpm ezeo-plugin:generate` from `scripts/active/ezeo-plugin/manifests.ts`, and
+`tests/unit/repo/ezeoPlugin.test.ts` fails when one drifts.

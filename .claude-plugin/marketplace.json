@@ -1,0 +1,33 @@
+{
+  "name": "ezeo",
+  "owner": {
+    "name": "JAMAK Lab",
+    "url": "https://ezeo.ai"
+  },
+  "metadata": {
+    "description": "SEO and AI search visibility: the Ezeo connector plus skills for quick wins, internal links, local SEO, AI-answer and SEO teardowns, and a weekly SEO brief.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "ezeo",
+      "source": "./",
+      "description": "SEO and AI search visibility: the Ezeo connector plus skills for quick wins, internal links, local SEO, AI-answer and SEO teardowns, and a weekly SEO brief.",
+      "version": "1.0.0",
+      "author": {
+        "name": "JAMAK Lab",
+        "url": "https://ezeo.ai"
+      },
+      "homepage": "https://ezeo.ai",
+      "license": "MIT",
+      "keywords": [
+        "seo",
+        "geo",
+        "ai-visibility",
+        "search-console",
+        "shopify",
+        "mcp"
+      ]
+    }
+  ]
+}

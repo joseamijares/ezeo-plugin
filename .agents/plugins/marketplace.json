@@ -1,0 +1,20 @@
+{
+  "name": "ezeo",
+  "interface": {
+    "displayName": "Ezeo"
+  },
+  "plugins": [
+    {
+      "name": "ezeo",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/joseamijares/ezeo-plugin.git"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Business"
+    }
+  ]
+}

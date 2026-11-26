@@ -1,0 +1,47 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "ezeo",
+  "version": "1.0.0",
+  "description": "SEO and AI search visibility: the Ezeo connector plus skills for quick wins, internal links, local SEO, AI-answer and SEO teardowns, and a weekly SEO brief.",
+  "author": {
+    "name": "JAMAK Lab",
+    "url": "https://ezeo.ai"
+  },
+  "homepage": "https://ezeo.ai",
+  "repository": "https://github.com/joseamijares/ezeo-plugin",
+  "license": "MIT",
+  "keywords": [
+    "seo",
+    "geo",
+    "ai-visibility",
+    "search-console",
+    "shopify",
+    "mcp"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Ezeo",
+        "shortDescription": "SEO and AI search visibility",
+        "longDescription": "Ezeo reads the SEO and AI-search data of the websites in your Ezeo account and lets you act on it from ChatGPT.\n\nAsk how your tracked keywords rank on Google, which pages are close to the first page, what changed this week, and, where AI-search monitoring is set up for your site, how often AI answers name and cite your brand. Answers come from data Ezeo measured for your site, from Google Search Console, Google Analytics 4 and its own checks. When something was not measured, Ezeo says so instead of guessing a number.\n\nYou can also set up what Ezeo tracks: add a site, choose the keywords and AI-search questions to follow, update your brand profile, request articles, plan internal links and keep a backlink outreach list. Every change that costs money, and every change to your brand settings, shows you a preview first and happens only after you say yes.\n\nSign in with your Ezeo account when ChatGPT asks.",
+        "developerName": "JAMAK Lab",
+        "category": "Business",
+        "capabilities": [
+          "Read",
+          "Write"
+        ],
+        "websiteURL": "https://ezeo.ai",
+        "supportURL": "https://ezeo.ai/contact",
+        "privacyPolicyURL": "https://ezeo.ai/privacy",
+        "termsOfServiceURL": "https://ezeo.ai/terms",
+        "defaultPrompt": [
+          "Which of my pages are closest to Google’s first page?",
+          "How often do AI answers mention my brand?",
+          "What changed on my site this week?"
+        ],
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/logo.png"
+      }
+    }
+  }
+}
