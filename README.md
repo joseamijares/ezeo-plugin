@@ -2,7 +2,7 @@
 
 The [Ezeo](https://ezeo.ai) plugin for AI assistants and coding agents. One
 install adds the Ezeo connector (`https://ezeo.ai/mcp`, your SEO and
-AI-visibility data) and eight skills. Each skill is a short `SKILL.md` that tells
+AI-visibility data) and [task skills](https://ezeo.ai/skills). Each skill is a short `SKILL.md` that tells
 your agent which Ezeo tools to chain for one job, and the rules it keeps while
 doing it.
 
@@ -12,10 +12,15 @@ doing it.
 | [`weekly-seo-manager`](skills/weekly-seo-manager/SKILL.md) | Set up OpenAI dots, Grok Bot, Meta Muse or Claude in Slack to check your sites every Monday and send what moved and what to do.       |
 | [`quick-wins`](skills/quick-wins/SKILL.md)                 | Keywords ranking 4 to 15 with the most impressions, turned into one fix per page.                                                     |
 | [`internal-links`](skills/internal-links/SKILL.md)         | The pages that should link to your near-page-one pages, the exact sentence to change, and the result after.                           |
-| [`agent-readiness`](skills/agent-readiness/SKILL.md)       | Whether AI shopping agents can reach and buy from your store, and the fixes in order.                                                 |
+| [`agent-readiness`](skills/agent-readiness/SKILL.md)       | Whether AI shopping agents can access your store, and the fixes in order.                                                 |
 | [`local-seo`](skills/local-seo/SKILL.md)                   | Where your business ranks on Google Maps around your storefront, who beats you there, and the one listing fix to make first.          |
 | [`geo-teardown`](skills/geo-teardown/SKILL.md)             | How any website gets into AI answers: the searches AI Overviews cite it for, what four assistants say, and the moves to copy.         |
 | [`seo-teardown`](skills/seo-teardown/SKILL.md)             | How any website earns its Google traffic: the sections and search patterns behind it, its link magnets, your gaps, the moves to copy. |
+| [`money-pages`](skills/money-pages/SKILL.md) | Decide which buyer searches deserve a new page and which existing pages to improve. |
+| [`free-tool`](skills/free-tool/SKILL.md) | Turn a recurring customer question into a specification for a free tool. |
+| [`content-decay`](skills/content-decay/SKILL.md) | Investigate articles losing traffic and prepare a targeted refresh. |
+| [`shopify-seo`](skills/shopify-seo/SKILL.md) | Review products and collections and prepare a product metadata edit for approval. |
+| [`agentic-commerce`](skills/agentic-commerce/SKILL.md) | Check product recommendations, links and variants against recorded shopping tests. |
 
 ## What you need
 

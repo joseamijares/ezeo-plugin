@@ -1,6 +1,6 @@
 ---
 name: agent-readiness
-description: Check whether AI shopping agents (ChatGPT agent, Claude, Perplexity, Shopify's agents, Meta Muse and others) can reach an online store and buy from it, using Ezeo's agent-readiness audit, and walk the owner through the fixes in order. Use when someone asks if AI agents can shop their store, why an agent is blocked, or how to get ready for agentic commerce.
+description: Check whether AI shopping agents (ChatGPT agent, Claude, Perplexity, Shopify's agents, Meta Muse and others) can access an online store, using Ezeo's agent-readiness audit, and walk the owner through the fixes in order. Use when someone asks about technical store access, why an agent is blocked, or how to get ready for agentic commerce.
 license: MIT
 compatibility: Needs the Ezeo connector (https://ezeo.ai/mcp) signed in to an Ezeo account that holds the project.
 ---
@@ -14,6 +14,8 @@ agent-readiness audit tries each way and stores a verdict per agent, the
 checks behind it, and the fixes in the order to do them. This skill reads the
 last audit and turns it into a plan the owner, their developer or their
 firewall admin can follow.
+
+Use `agentic-commerce` for observed product recommendations or variant checks. This audit cannot verify a recommendation or purchase.
 
 ## Rules
 
@@ -51,6 +53,6 @@ firewall admin can follow.
 
 ## Done when
 
-The owner knows which agents can and cannot shop the store, has the fixes in
+The owner knows which technical checks passed or failed, has the fixes in
 order with who does each, and knows what the audit could not check. Nothing on
 the store was changed.
