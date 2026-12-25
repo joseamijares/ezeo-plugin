@@ -6,14 +6,14 @@
   },
   "metadata": {
     "description": "SEO and AI search visibility: the Ezeo connector plus skills for weekly reviews, SEO and GEO research, content refreshes, Shopify and shopping tests.",
-    "version": "1.1.0"
+    "version": "1.2.0"
   },
   "plugins": [
     {
       "name": "ezeo",
       "source": "./",
       "description": "SEO and AI search visibility: the Ezeo connector plus skills for weekly reviews, SEO and GEO research, content refreshes, Shopify and shopping tests.",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "author": {
         "name": "JAMAK Lab",
         "url": "https://ezeo.ai"
