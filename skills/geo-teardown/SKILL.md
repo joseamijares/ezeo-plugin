@@ -49,7 +49,7 @@ with two Ezeo tools and turns what it finds into moves the user can copy.
    the top cited searches. For each, `ask_ai_assistants` with `question`,
    `brand_names` (the studied brand's names) and `site` (the studied
    domain). Show the preview of the first, and ask once for all three
-   (about $0.13 each). Confirm each with its own `confirmation_code`.
+   (about $0.07 each). Confirm each with its own `confirmation_code`.
 4. Write the report:
    1. **Scorecard.** `ranking_keywords`, `ai_overview_citations`,
       `ai_overview_share_of_ranking_pct` and, with brand terms,
@@ -82,7 +82,7 @@ with two Ezeo tools and turns what it finds into moves the user can copy.
 
 Measured on the first runs (to update): `find_ai_overview_citations` is a
 few DataForSEO Labs requests, the preview gives the most it can cost; each
-`ask_ai_assistants` question is about $0.13 for the four assistants, free
+`ask_ai_assistants` question is about $0.07 for the four assistants, free
 again for seven days.
 
 ## Done when

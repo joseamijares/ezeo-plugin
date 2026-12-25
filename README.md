@@ -16,6 +16,7 @@ doing it.
 | [`local-seo`](skills/local-seo/SKILL.md)                   | Where your business ranks on Google Maps around your storefront, who beats you there, and the one listing fix to make first.          |
 | [`geo-teardown`](skills/geo-teardown/SKILL.md)             | How any website gets into AI answers: the searches AI Overviews cite it for, what four assistants say, and the moves to copy.         |
 | [`seo-teardown`](skills/seo-teardown/SKILL.md)             | How any website earns its Google traffic: the sections and search patterns behind it, its link magnets, your gaps, the moves to copy. |
+| [`competitor-complaints`](skills/competitor-complaints/SKILL.md) | What customers dislike about a competitor, which complaints people search for, and the honest pages to write about your own offer. |
 | [`money-pages`](skills/money-pages/SKILL.md) | Decide which buyer searches deserve a new page and which existing pages to improve. |
 | [`free-tool`](skills/free-tool/SKILL.md) | Turn a recurring customer question into a specification for a free tool. |
 | [`content-decay`](skills/content-decay/SKILL.md) | Investigate articles losing traffic and prepare a targeted refresh. |
