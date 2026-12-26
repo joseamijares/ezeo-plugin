@@ -41,7 +41,9 @@ ones people search for, and drafts pages that answer them truthfully.
 
 1. `list_projects`, and pick the project the user works in. It sets the market
    and pays. Ask for one to three competitors if none was named. Read the
-   user's own site first: what it sells, its prices, and what it promises.
+   user's own site first: what it sells, its prices, and what it promises. If
+   you cannot open it, ask the user to paste those, and call any claim you
+   have no page or paste for unverified.
 2. **Read the low-star reviews.** For each competitor, one or two public
    sources that fit the business: Google Maps for a local business, the
    product or app store listing for a product or an app, a software directory
@@ -79,8 +81,8 @@ ones people search for, and drafts pages that answer them truthfully.
 
 ## Cost
 
-Up to about US$0.02 for each keyword lookup and US$0.006 for each Google
-results page: about US$0.08 for three lookups and three pages. The previews
+Up to about US$0.02 for each keyword lookup and US$0.014 for each Google
+results page: at most about US$0.10 for three lookups and three pages. The previews
 give the most each can cost, and the results what was billed. Reading reviews
 costs nothing in Ezeo.
 
